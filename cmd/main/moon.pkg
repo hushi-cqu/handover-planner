@@ -1,5 +1,5 @@
 import {
-  "username/moonbit-project" @lib,
+  "hushi-cqu/moonbit-project" @lib,
 }
 
 pkgtype(kind: "executable")

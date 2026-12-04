@@ -1,5 +1,5 @@
 // Generated using `moon info`, DON'T EDIT IT
-package "username/moonbit-project"
+package "hushi-cqu/moonbit-project"
 
 import {
   "moonbitlang/core/debug",

@@ -9,18 +9,18 @@
 //   "moonbitlang/x@0.4.6",
 // }
 
-name = "username/moonbit-project"
+name = "hushi-cqu/moonbit-project"
 
 version = "0.1.0"
 
 readme = "README.mbt.md"
 
-repository = ""
+repository = "https://github.com/hushi-cqu/moonbit-project"
 
 license = "Apache-2.0"
 
-keywords = [ ]
+keywords = ["rename", "planner", "handover", "preview"]
 
 preferred_target = "wasm"
 
-description = ""
+description = "多机位素材交接前的文件命名规划库：只出预览、稳定编号、目标同名预检"
