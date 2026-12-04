@@ -73,15 +73,22 @@ fn lower_ascii(s : String) -> String {
 }
 
 ///|
-/// 解析文件名：以最后一个 '.' 拆分主名与扩展名。
-/// 无扩展名、或以 '.' 开头（如 .gitignore）时，整体视为主名。
+/// 解析文件名：以最后一个有效的 '.' 拆分主名与扩展名。
+/// 「有效」指该点之前至少有一个非点字符：这样 .gitignore、..config 这类
+/// 隐藏文件整体视为主名，而 .tar.gz 能正确拆出扩展名 gz。
+/// 无扩展名时整体视为主名，扩展名为空字符串。
 pub fn parse_name(raw : String) -> NameParts {
   let chars = raw.to_array()
   let n = chars.length()
   let mut dot = -1
+  let mut seen_non_dot = false
   for i in 0..<n {
     if chars[i] == '.' {
-      dot = i
+      if seen_non_dot {
+        dot = i
+      }
+    } else {
+      seen_non_dot = true
     }
   }
   if dot <= 0 {
@@ -94,10 +101,29 @@ pub fn parse_name(raw : String) -> NameParts {
 }
 
 ///|
+/// 是否为隐藏文件名（以 '.' 开头，如 .gitignore、.env）。
+pub fn is_hidden_name(raw : String) -> Bool {
+  let chars = raw.to_array()
+  chars.length() > 0 && chars[0] == '.'
+}
+
+///|
 /// 按扩展名分类（扩展名应已小写）。
 pub fn categorize(ext : String) -> Category {
   match ext {
-    "jpg" | "jpeg" | "png" | "gif" | "webp" | "bmp" | "svg" => Image
+    "jpg"
+    | "jpeg"
+    | "png"
+    | "gif"
+    | "webp"
+    | "bmp"
+    | "svg"
+    | "heic"
+    | "heif"
+    | "tif"
+    | "tiff"
+    | "ico"
+    | "avif" => Image
     "pdf"
     | "doc"
     | "docx"
@@ -107,10 +133,24 @@ pub fn categorize(ext : String) -> Category {
     | "xlsx"
     | "ppt"
     | "pptx"
-    | "csv" => Document
-    "mp3" | "wav" | "flac" | "ogg" | "m4a" => Audio
-    "mp4" | "mkv" | "mov" | "avi" | "webm" => Video
-    "zip" | "rar" | "7z" | "tar" | "gz" => Archive
+    | "csv"
+    | "epub"
+    | "rtf"
+    | "odt"
+    | "tex"
+    | "log" => Document
+    "mp3" | "wav" | "flac" | "ogg" | "m4a" | "aac" | "aiff" | "opus" => Audio
+    "mp4" | "mkv" | "mov" | "avi" | "webm" | "flv" | "wmv" | "m4v" | "rmvb" => Video
+    "zip"
+    | "rar"
+    | "7z"
+    | "tar"
+    | "gz"
+    | "xz"
+    | "bz2"
+    | "tgz"
+    | "zst"
+    | "iso" => Archive
     "mbt"
     | "py"
     | "js"
@@ -120,9 +160,25 @@ pub fn categorize(ext : String) -> Category {
     | "css"
     | "c"
     | "h"
+    | "cpp"
+    | "cc"
+    | "hpp"
+    | "cs"
     | "rs"
     | "go"
-    | "java" => Code
+    | "java"
+    | "rb"
+    | "php"
+    | "swift"
+    | "kt"
+    | "lua"
+    | "sh"
+    | "bash"
+    | "yaml"
+    | "yml"
+    | "toml"
+    | "xml"
+    | "sql" => Code
     _ => Other
   }
 }
@@ -148,14 +204,33 @@ fn digits_to_int(chars : Array[Char], start : Int32, len : Int32) -> Int32 {
 }
 
 ///|
-/// 校验并规范化年月日，合法时返回 "YYYY-MM-DD"，否则返回 ""。
+/// 是否为闰年（格里高利历规则：能被 4 整除但不能被 100 整除，或能被 400 整除）。
+fn is_leap_year(year : Int32) -> Bool {
+  (year % 4 == 0 && year % 100 != 0) || year % 400 == 0
+}
+
+///|
+/// 某年某月的天数；月份非法时返回 0。
+fn days_in_month(year : Int32, month : Int32) -> Int32 {
+  match month {
+    1 | 3 | 5 | 7 | 8 | 10 | 12 => 31
+    4 | 6 | 9 | 11 => 30
+    2 => if is_leap_year(year) { 29 } else { 28 }
+    _ => 0
+  }
+}
+
+///|
+/// 校验并规范化年月日（含每月天数与闰年校验，
+/// 如 2024-02-30、2023-02-29、2024-04-31 都会被拒绝），
+/// 合法时返回 "YYYY-MM-DD"，否则返回 ""。
 fn normalize_date(year : Int32, month : Int32, day : Int32) -> String {
   if year < 1900 ||
     year > 2099 ||
     month < 1 ||
     month > 12 ||
     day < 1 ||
-    day > 31 {
+    day > days_in_month(year, month) {
     ""
   } else {
     let y = year.to_string()
