@@ -18,6 +18,8 @@ pub fn default_config() -> PlanConfig
 
 pub fn find_date(String) -> (String, Int32, Int32)
 
+pub fn handover_entry(String, String) -> HandoverEntry
+
 pub fn is_hidden_name(String) -> Bool
 
 pub fn parse_name(String) -> NameParts
@@ -28,6 +30,8 @@ pub fn plan_from_text(String) -> Array[RenameItem]
 
 pub fn plan_from_text_with(String, PlanConfig) -> Array[RenameItem]
 
+pub fn plan_handover(Array[HandoverEntry], target_names? : Array[String]?) -> HandoverPlan
+
 pub fn plan_one(String) -> RenameItem
 
 pub fn plan_one_with(String, PlanConfig) -> RenameItem
@@ -35,6 +39,8 @@ pub fn plan_one_with(String, PlanConfig) -> RenameItem
 pub fn plan_renames(Array[String]) -> Array[RenameItem]
 
 pub fn plan_renames_with(Array[String], PlanConfig) -> Array[RenameItem]
+
+pub fn render_handover(HandoverPlan) -> String
 
 pub fn render_plan(Array[RenameItem]) -> String
 
@@ -61,6 +67,35 @@ pub(all) enum DatePosition {
   DateLast
   NoDate
 }
+
+#derive(Eq, @debug.Debug)
+pub struct HandoverEntry {
+  source : String
+  name : String
+}
+
+#derive(Eq, @debug.Debug)
+pub struct HandoverItem {
+  source : String
+  original : String
+  suggested : String
+  status : HandoverStatus
+  reason : String
+}
+
+#derive(Eq, @debug.Debug)
+pub struct HandoverPlan {
+  items : Array[HandoverItem]
+  target_checked : Bool
+}
+
+#derive(Eq, @debug.Debug)
+pub enum HandoverStatus {
+  Clear
+  BatchDuplicate
+  TargetOccupied
+}
+pub fn HandoverStatus::label(Self) -> String
 
 #derive(Eq, @debug.Debug)
 pub struct NameParts {
