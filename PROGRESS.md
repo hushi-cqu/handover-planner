@@ -43,3 +43,14 @@
 | 6 | README 完整 | ✅ 达标 | 含项目介绍、功能、示例输出、运行方式、测试方式、项目结构、设计说明与 AI 辅助开发披露 |
 
 结论：基础奖（初审 300 元 Token + 验收 500 元现金）所需的工程要素在 v1 已全部达标；后续打磨不推翻 v1，只做增厚。尚待用户本人：GitHub 建仓并改模块名、飞书报名、加官方群。
+
+## 本轮打磨记录（2026-12-04 13:10–13:20 CST，目标：锁死基础奖 + 向季度评选二/三等奖打磨）
+
+- 13:10 — 基线复验：未推翻 v1，先重跑 moon test（14/14 通过）、moon check（零警告）、moon build（成功），并完成验收清单逐项核对（见上表，六项全部达标）。提交 b1ef8f8。
+- 13:12 — 功能增厚一（rename.mbt）：日期校验升级为严格模式（每月天数 + 闰年验算，2024-02-30 / 2023-02-29 / 2024-04-31 均被拒绝）；分类扩展名从约 40 种扩到 60+ 种（新增 heic/epub/aac/xz/cpp/yaml 等）；parse_name 改进隐藏文件处理（..config、.env 整体视为主名，.tar.gz 仍正确拆分）；新增 is_hidden_name。新增 5 个测试，19/19 通过。提交 83d8cd4。
+- 13:14 — 功能增厚二（新增 template.mbt，重构 planner.mbt）：可配置命名模板 PlanConfig——分隔符可换（_ / - 等）、日期位置三档（最前/最后/不进文件名）、目标名最大长度（超长优先截断主名、再整体截断）；plan_one/plan_renames 改为带配置版本 + 默认配置委托，设有回归测试保证默认输出与 v1 逐字一致。过程中 moon check 曾出现「NoDate 变体未被构造」警告，已通过新增 all_date_positions() 正当 API 消除，恢复零警告。新增 4 个测试，23/23 通过。提交 5a2abd6。
+- 13:16 — 功能增厚三（新增 batch.mbt）：parse_name_list 从多行文本批量解析文件名（一行一个，兼容 CRLF、忽略空行、去首尾空白、保留名内空格），并提供 plan_from_text / plan_from_text_with 直达入口。过程中踩坑两次并已修复：String::split 返回 StringView 需转换（先误用 to_string 触发弃用警告，改用 to_owned 后零警告）。新增 3 个测试，26/26 通过。提交 0996dfa。
+- 13:18 — 演示与格式：cmd/main 扩充为三段演示（默认模板 / 文本批量解析 / 短横线+日期在后模板变体），真实输出已同步进 README；DatePosition 改为 pub(all) enum 以便跨包构造配置；按项目规范运行 moon info（.mbti 新增 37 行接口）与 moon fmt 统一格式，测试保持 26/26。提交 05030fb。
+- 13:19 — 文档完善：README 增补架构说明、使用场景、路线图（v0.2 输入读取 → v0.3 性质测试 → v1.0 安全执行模式 → mooncakes 发布），测试数更新为 26；新增 docs/quarterly-pitch.md 季度评选自荐草稿（亮点、生态契合点、迭代计划、自荐速览）。提交 6b2731e。
+- 13:20 — 本轮收尾复验（clean 后全套）：moon check 零警告零错误；moon build 成功（wasm 产物）；moon test 26/26 全部通过；moon run cmd/main 三段演示输出正常。验收清单六项仍全部达标，基础奖要素未因打磨受损。
+- 待用户本人（未变）：GitHub 注册/建公开仓库并把 moon.mod 模块名 username 改为其用户名（改名后需同步改 cmd/main 的 import 并重新验证）、飞书报名表、加官方群并改群昵称为 GitHub ID；可选：push 前把本地 git 提交身份换成用户本人信息。
