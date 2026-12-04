@@ -133,3 +133,34 @@ test "template max_len truncates base first, then whole name" {
   )
   assert_eq(unlimited.target, "document_a_very_long_file_name_for_testing.txt")
 }
+
+///|
+test "parse_name_list reads one name per line" {
+  let names = parse_name_list("a.txt\nb c.mp3\n\n  d.zip  \n")
+  assert_eq(names.length(), 3)
+  assert_eq(names[0], "a.txt")
+  assert_eq(names[1], "b c.mp3") // inner spaces are kept
+  assert_eq(names[2], "d.zip") // surrounding blanks are trimmed
+}
+
+///|
+test "parse_name_list tolerates CRLF and empty input" {
+  let names = parse_name_list("x.txt\r\ny.txt\r\n")
+  assert_eq(names.length(), 2)
+  assert_eq(names[0], "x.txt")
+  assert_eq(names[1], "y.txt")
+  assert_eq(parse_name_list("").length(), 0)
+  assert_eq(parse_name_list("\n  \n\t\n").length(), 0)
+}
+
+///|
+test "plan_from_text plans a pasted listing end to end" {
+  let items = plan_from_text("IMG 20240315 (1).JPG\nnotes.txt\nbackup 20240101.zip\nbackup_2024_01_01.zip")
+  assert_eq(items.length(), 4)
+  assert_eq(items[0].target, "2024-03-15_image_IMG_1.jpg")
+  assert_eq(items[1].target, "document_notes.txt")
+  assert_eq(items[2].target, "2024-01-01_archive_backup.zip")
+  assert_eq(items[3].target, "2024-01-01_archive_backup_2.zip")
+  let dashed = plan_from_text_with("notes.txt", config_with_separator("-"))
+  assert_eq(dashed[0].target, "document-notes.txt")
+}
