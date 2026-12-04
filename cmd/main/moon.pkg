@@ -1,5 +1,5 @@
 import {
-  "hushi-cqu/moonbit-project" @lib,
+  "hushi-cqu/handover-planner" @lib,
 }
 
 pkgtype(kind: "executable")

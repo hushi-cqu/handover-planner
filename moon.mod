@@ -9,17 +9,17 @@
 //   "moonbitlang/x@0.4.6",
 // }
 
-name = "hushi-cqu/moonbit-project"
+name = "hushi-cqu/handover-planner"
 
 version = "0.1.0"
 
 readme = "README.mbt.md"
 
-repository = "https://github.com/hushi-cqu/moonbit-project"
+repository = "https://github.com/hushi-cqu/handover-planner"
 
 license = "Apache-2.0"
 
-keywords = ["rename", "planner", "handover", "preview"]
+keywords = [ "rename", "planner", "handover", "preview" ]
 
 preferred_target = "wasm"
 
