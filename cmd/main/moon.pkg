@@ -1,0 +1,5 @@
+import {
+  "username/moonbit-project" @lib,
+}
+
+pkgtype(kind: "executable")

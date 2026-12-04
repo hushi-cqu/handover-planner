@@ -1,0 +1,56 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "username/moonbit-project"
+
+import {
+  "moonbitlang/core/debug",
+}
+
+// Values
+pub fn categorize(String) -> Category
+
+pub fn find_date(String) -> (String, Int32, Int32)
+
+pub fn parse_name(String) -> NameParts
+
+pub fn plan_one(String) -> RenameItem
+
+pub fn plan_renames(Array[String]) -> Array[RenameItem]
+
+pub fn render_plan(Array[RenameItem]) -> String
+
+pub fn sanitize_base(String) -> String
+
+// Errors
+
+// Types and methods
+#derive(Eq, @debug.Debug)
+pub enum Category {
+  Image
+  Document
+  Audio
+  Video
+  Archive
+  Code
+  Other
+}
+pub fn Category::label(Self) -> String
+
+#derive(Eq, @debug.Debug)
+pub struct NameParts {
+  raw : String
+  base : String
+  ext : String
+}
+
+#derive(Eq, @debug.Debug)
+pub struct RenameItem {
+  original : String
+  target : String
+  category : Category
+  date : String
+  changed : Bool
+}
+
+// Type aliases
+
+// Traits
