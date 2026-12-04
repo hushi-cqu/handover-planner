@@ -28,3 +28,5 @@
   共 10 个文件，其中 10 个将被改名。
   ```
 - 2026-12-04 13:06 CST — README.md 完成（中文草稿：介绍、功能、示例输出、运行/测试方式、结构、设计说明与 AI 辅助开发披露）。注：模板中 README.md 是指向 README.mbt.md 的符号链接，两者为同一份内容。
+- 2026-12-04 13:07 CST — git 本地首次提交完成：371488b "Initial commit: MoonBit batch rename planner (core logic, tests, demo)"（仓库级提交身份暂用 Muse AI Assistant <muse-assistant@localhost>，仅本地占位；未 push、未建任何远程仓库）。推送前需用户本人：注册/登录 GitHub、建公开仓库，并把 moon.mod 中的模块名 username/moonbit-project 改为其 GitHub 用户名。
+- 2026-12-04 13:07 CST — 阶段小结：工具链、骨架、核心逻辑、14 个单元测试、示例、README、本地提交均已完成并真实验证。待用户本人完成的步骤见 README 与本文件末尾记录：GitHub 注册/建仓与改模块名、飞书报名表、加官方群（群昵称改 GitHub ID）、后续持续提交。
