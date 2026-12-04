@@ -6,15 +6,35 @@ import {
 }
 
 // Values
+pub fn all_date_positions() -> Array[DatePosition]
+
 pub fn categorize(String) -> Category
+
+pub fn config_with_date_position(DatePosition) -> PlanConfig
+
+pub fn config_with_separator(String) -> PlanConfig
+
+pub fn default_config() -> PlanConfig
 
 pub fn find_date(String) -> (String, Int32, Int32)
 
+pub fn is_hidden_name(String) -> Bool
+
 pub fn parse_name(String) -> NameParts
+
+pub fn parse_name_list(String) -> Array[String]
+
+pub fn plan_from_text(String) -> Array[RenameItem]
+
+pub fn plan_from_text_with(String, PlanConfig) -> Array[RenameItem]
 
 pub fn plan_one(String) -> RenameItem
 
+pub fn plan_one_with(String, PlanConfig) -> RenameItem
+
 pub fn plan_renames(Array[String]) -> Array[RenameItem]
+
+pub fn plan_renames_with(Array[String], PlanConfig) -> Array[RenameItem]
 
 pub fn render_plan(Array[RenameItem]) -> String
 
@@ -36,11 +56,28 @@ pub enum Category {
 pub fn Category::label(Self) -> String
 
 #derive(Eq, @debug.Debug)
+pub(all) enum DatePosition {
+  DateFirst
+  DateLast
+  NoDate
+}
+
+#derive(Eq, @debug.Debug)
 pub struct NameParts {
   raw : String
   base : String
   ext : String
 }
+
+#derive(Eq, @debug.Debug)
+pub struct PlanConfig {
+  sep : String
+  date_pos : DatePosition
+  max_len : Int32
+}
+pub fn PlanConfig::with_date_position(Self, DatePosition) -> Self
+pub fn PlanConfig::with_max_length(Self, Int32) -> Self
+pub fn PlanConfig::with_separator(Self, String) -> Self
 
 #derive(Eq, @debug.Debug)
 pub struct RenameItem {

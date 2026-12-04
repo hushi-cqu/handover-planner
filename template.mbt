@@ -4,7 +4,7 @@
 ///|
 /// 日期在新文件名中的位置：最前、最后、或不放入文件名（日期仍会记录在计划条目里）。
 #derive(Eq, Debug)
-pub enum DatePosition {
+pub(all) enum DatePosition {
   DateFirst
   DateLast
   NoDate
@@ -32,25 +32,28 @@ pub struct PlanConfig {
 ///|
 /// 默认配置：下划线分隔、日期在最前、不限制长度。与 v1 的输出格式完全一致。
 pub fn default_config() -> PlanConfig {
-  PlanConfig::{ sep: "_", date_pos: DateFirst, max_len: 0 }
+  PlanConfig::{ sep: "_", date_pos: DateFirst, max_len: 0, }
 }
 
 ///|
 /// 在默认配置基础上换一个分隔符（如 "-" 或 "."）。
 pub fn config_with_separator(sep : String) -> PlanConfig {
-  PlanConfig::{ sep, date_pos: DateFirst, max_len: 0 }
+  PlanConfig::{ sep, date_pos: DateFirst, max_len: 0, }
 }
 
 ///|
 /// 在默认配置基础上换日期位置。
 pub fn config_with_date_position(date_pos : DatePosition) -> PlanConfig {
-  PlanConfig::{ sep: "_", date_pos, max_len: 0 }
+  PlanConfig::{ sep: "_", date_pos, max_len: 0, }
 }
 
 ///|
 /// 基于已有配置改分隔符，返回新配置。
-pub fn PlanConfig::with_separator(self : PlanConfig, sep : String) -> PlanConfig {
-  PlanConfig::{ sep, date_pos: self.date_pos, max_len: self.max_len }
+pub fn PlanConfig::with_separator(
+  self : PlanConfig,
+  sep : String,
+) -> PlanConfig {
+  PlanConfig::{ sep, date_pos: self.date_pos, max_len: self.max_len, }
 }
 
 ///|
@@ -59,7 +62,7 @@ pub fn PlanConfig::with_date_position(
   self : PlanConfig,
   date_pos : DatePosition,
 ) -> PlanConfig {
-  PlanConfig::{ sep: self.sep, date_pos, max_len: self.max_len }
+  PlanConfig::{ sep: self.sep, date_pos, max_len: self.max_len, }
 }
 
 ///|
@@ -68,7 +71,7 @@ pub fn PlanConfig::with_max_length(
   self : PlanConfig,
   max_len : Int32,
 ) -> PlanConfig {
-  PlanConfig::{ sep: self.sep, date_pos: self.date_pos, max_len }
+  PlanConfig::{ sep: self.sep, date_pos: self.date_pos, max_len, }
 }
 
 ///|

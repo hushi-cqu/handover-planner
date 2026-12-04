@@ -140,7 +140,8 @@ pub fn categorize(ext : String) -> Category {
     | "tex"
     | "log" => Document
     "mp3" | "wav" | "flac" | "ogg" | "m4a" | "aac" | "aiff" | "opus" => Audio
-    "mp4" | "mkv" | "mov" | "avi" | "webm" | "flv" | "wmv" | "m4v" | "rmvb" => Video
+    "mp4" | "mkv" | "mov" | "avi" | "webm" | "flv" | "wmv" | "m4v" | "rmvb" =>
+      Video
     "zip"
     | "rar"
     | "7z"

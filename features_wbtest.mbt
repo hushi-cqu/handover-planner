@@ -83,10 +83,7 @@ test "default config reproduces v1 output exactly" {
 
 ///|
 test "template separator variant uses dashes everywhere" {
-  let item = plan_one_with(
-    "IMG 20240315 (1).JPG",
-    config_with_separator("-"),
-  )
+  let item = plan_one_with("IMG 20240315 (1).JPG", config_with_separator("-"))
   assert_eq(item.target, "2024-03-15-image-IMG-1.jpg")
   let items = plan_renames_with(
     ["backup 20240101.zip", "backup_2024_01_01.zip"],
@@ -155,7 +152,9 @@ test "parse_name_list tolerates CRLF and empty input" {
 
 ///|
 test "plan_from_text plans a pasted listing end to end" {
-  let items = plan_from_text("IMG 20240315 (1).JPG\nnotes.txt\nbackup 20240101.zip\nbackup_2024_01_01.zip")
+  let items = plan_from_text(
+    "IMG 20240315 (1).JPG\nnotes.txt\nbackup 20240101.zip\nbackup_2024_01_01.zip",
+  )
   assert_eq(items.length(), 4)
   assert_eq(items[0].target, "2024-03-15_image_IMG_1.jpg")
   assert_eq(items[1].target, "document_notes.txt")

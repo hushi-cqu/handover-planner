@@ -48,6 +48,9 @@ pub fn plan_from_text(text : String) -> Array[RenameItem] {
 
 ///|
 /// 便捷入口：多行文本 -> 改名计划（指定配置）。
-pub fn plan_from_text_with(text : String, cfg : PlanConfig) -> Array[RenameItem] {
+pub fn plan_from_text_with(
+  text : String,
+  cfg : PlanConfig,
+) -> Array[RenameItem] {
   plan_renames_with(parse_name_list(text), cfg)
 }
