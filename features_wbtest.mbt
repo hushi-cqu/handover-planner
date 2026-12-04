@@ -67,3 +67,69 @@ test "plan_one handles hidden, multi-dot and empty names" {
   )
   assert_eq(plan_one("photo.HEIC").target, "image_photo.heic")
 }
+
+///|
+test "default config reproduces v1 output exactly" {
+  let a = plan_one_with("IMG 20240315 (1).JPG", default_config())
+  let b = plan_one("IMG 20240315 (1).JPG")
+  assert_eq(a.target, b.target)
+  assert_eq(a.target, "2024-03-15_image_IMG_1.jpg")
+  let items = plan_renames_with(
+    ["backup 20240101.zip", "backup_2024_01_01.zip"],
+    default_config(),
+  )
+  assert_eq(items[1].target, "2024-01-01_archive_backup_2.zip")
+}
+
+///|
+test "template separator variant uses dashes everywhere" {
+  let item = plan_one_with(
+    "IMG 20240315 (1).JPG",
+    config_with_separator("-"),
+  )
+  assert_eq(item.target, "2024-03-15-image-IMG-1.jpg")
+  let items = plan_renames_with(
+    ["backup 20240101.zip", "backup_2024_01_01.zip"],
+    config_with_separator("-"),
+  )
+  assert_eq(items[0].target, "2024-01-01-archive-backup.zip")
+  assert_eq(items[1].target, "2024-01-01-archive-backup-2.zip")
+}
+
+///|
+test "template date position variants" {
+  let last = plan_one_with(
+    "IMG 20240315 (1).JPG",
+    config_with_date_position(DateLast),
+  )
+  assert_eq(last.target, "image_IMG_1_2024-03-15.jpg")
+  assert_eq(last.date, "2024-03-15") // date is still recorded in the item
+  let none = plan_one_with(
+    "IMG 20240315 (1).JPG",
+    config_with_date_position(NoDate),
+  )
+  assert_eq(none.target, "image_IMG_1.jpg")
+  let chained = plan_one_with(
+    "IMG 20240315 (1).JPG",
+    default_config().with_separator("-").with_date_position(DateLast),
+  )
+  assert_eq(chained.target, "image-IMG-1-2024-03-15.jpg")
+}
+
+///|
+test "template max_len truncates base first, then whole name" {
+  let cfg = default_config().with_max_length(20)
+  let item = plan_one_with("a very long file name for testing.txt", cfg)
+  assert_eq(item.target, "document_a_very_.txt")
+  assert_eq(item.target.to_array().length(), 20)
+  let tiny = plan_one_with(
+    "a very long file name for testing.txt",
+    default_config().with_max_length(5),
+  )
+  assert_eq(tiny.target, "docum")
+  let unlimited = plan_one_with(
+    "a very long file name for testing.txt",
+    default_config(),
+  )
+  assert_eq(unlimited.target, "document_a_very_long_file_name_for_testing.txt")
+}
