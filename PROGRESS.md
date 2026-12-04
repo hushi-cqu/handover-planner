@@ -30,3 +30,16 @@
 - 2026-12-04 13:06 CST — README.md 完成（中文草稿：介绍、功能、示例输出、运行/测试方式、结构、设计说明与 AI 辅助开发披露）。注：模板中 README.md 是指向 README.mbt.md 的符号链接，两者为同一份内容。
 - 2026-12-04 13:07 CST — git 本地首次提交完成：371488b "Initial commit: MoonBit batch rename planner (core logic, tests, demo)"（仓库级提交身份暂用 Muse AI Assistant <muse-assistant@localhost>，仅本地占位；未 push、未建任何远程仓库）。推送前需用户本人：注册/登录 GitHub、建公开仓库，并把 moon.mod 中的模块名 username/moonbit-project 改为其 GitHub 用户名。
 - 2026-12-04 13:07 CST — 阶段小结：工具链、骨架、核心逻辑、14 个单元测试、示例、README、本地提交均已完成并真实验证。待用户本人完成的步骤见 README 与本文件末尾记录：GitHub 注册/建仓与改模块名、飞书报名表、加官方群（群昵称改 GitHub ID）、后续持续提交。
+
+## 验收清单核对（2026-12-04 13:10 CST，本轮打磨开始前逐项复验）
+
+| # | 验收要素 | 状态 | 证据 |
+|---|---------|------|------|
+| 1 | MoonBit 为主要语言 | ✅ 达标 | 全部核心逻辑与测试均为 .mbt 文件（rename.mbt / planner.mbt / cmd/main/main.mbt），无第三方依赖 |
+| 2 | 能构建（moon build） | ✅ 达标 | clean 后重新 build 成功，产物 _build/wasm/debug/build/cmd/main/main.wasm |
+| 3 | 能运行示例（moon run cmd/main） | ✅ 达标 | 输出 10 个示例文件的改名前后对照表，与 README 示例一致 |
+| 4 | 测试全过（moon test） | ✅ 达标 | Total tests: 14, passed: 14, failed: 0 |
+| 5 | moon check 零警告 | ✅ 达标 | clean 后 moon check 无任何警告/错误输出 |
+| 6 | README 完整 | ✅ 达标 | 含项目介绍、功能、示例输出、运行方式、测试方式、项目结构、设计说明与 AI 辅助开发披露 |
+
+结论：基础奖（初审 300 元 Token + 验收 500 元现金）所需的工程要素在 v1 已全部达标；后续打磨不推翻 v1，只做增厚。尚待用户本人：GitHub 建仓并改模块名、飞书报名、加官方群。
